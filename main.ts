@@ -55,6 +55,12 @@ function judgeLine(text: string): Verdict {
   if (text !== text.trim()) {
     throw new Error("Apology has leading or trailing whitespace");
   }
+  if (!/sorry/i.test(text)) {
+    throw new Error("Apology never says sorry");
+  }
+  if (!/\bI\b/.test(text)) {
+    throw new Error("Apology is not spoken in the agent's own voice");
+  }
   return {
     glyphs,
     bytes: Buffer.byteLength(text, "utf8"),
